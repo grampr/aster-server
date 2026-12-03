@@ -194,6 +194,7 @@ type Store interface {
 	RoleStore
 	ReadStateStore
 	AttachmentStore
+	ChannelTaskStore
 
 	CreateGuild(ctx context.Context, ownerID uuid.UUID, guild Guild) error
 	ListGuilds(ctx context.Context, userID uuid.UUID, cursor *pageCursor, limit int) ([]guildListRow, error)

@@ -142,6 +142,17 @@ Message検索は、Guild内のText ChannelとThreadの本文を大文字小文�
 `excerpt`は一致箇所の前後を最大約480文字で切り出したPlain Textです。
 検索は`ILIKE`のため大量のMessageでは遅くなります。全文検索Indexは未実装です。
 
+## チャンネルのガント用タスク
+
+GuildのText Channelに紐づく共有タスクです。Direct Message、Thread、Voice、Categoryは対象外です。
+
+- `GET /channels/{id}/tasks`: 開始日順の `tasks` と、自分が作成できるかを示す `can_create` を返します。各タスクの `can_edit` は現在の認証Userに対する値です。
+- `POST /channels/{id}/tasks`: `title`（1〜120文字）、`start_date`、`end_date`、`status` を指定します。成功時は `201` と作成済みタスクを返します。
+- `PATCH /channels/{id}/tasks/{task_id}`: 上記の変更項目を1つ以上指定します。成功時は `200` と更新済みタスクを返します。
+- `DELETE /channels/{id}/tasks/{task_id}`: 成功時は `204` を返します。
+
+日付はタイムゾーンを持たない `YYYY-MM-DD` で、開始日・終了日の両日を範囲に含みます。状態は `TODO`、`IN_PROGRESS`、`DONE` のいずれかです。タスクへのアクセスにはチャンネルの閲覧権限が必要で、作成には `SEND_MESSAGES`、編集・削除には `SEND_MESSAGES` を持つ作成者か `MANAGE_CHANNELS` が必要です。別チャンネルのタスクIDを指定すると `404` になります。タスク変更のGateway Eventは未実装です。
+
 ## RoleとPermission
 
 各Guildには、全Memberへ適用される管理対象の既定Role（`@everyone`、position 0）が作られます。
